@@ -8,10 +8,10 @@ Le banc est une maquette terrestre de télémétrie, pas un satellite qualifié.
 
 | Connexion | Fonction | Code responsable |
 |---|---|---|
-| TX D6 → TRIG | Impulsion de 10 µs | `satellite.ino`, `loop()` |
+| TX D6 -> TRIG | Impulsion de 10 µs | `satellite.ino`, `loop()` |
 | TX D7 ← ECHO | Durée de retour, timeout 30 ms | `pulseIn()` |
 | TX 5 V et GND | Alimentation HC-SR04 | Matériel uniquement |
-| D9 → CE, D10 → CSN | Commande radio | `RF24 radio(9, 10)` |
+| D9 -> CE, D10 -> CSN | Commande radio | `RF24 radio(9, 10)` |
 | D11 MOSI, D12 MISO, D13 SCK | Bus SPI matériel des Uno R3 | `SPI.h`, bibliothèque RF24 |
 | 3V3 et GND | Alimentation de chaque radio | Matériel uniquement |
 | 10 µF en parallèle | Découplage local, + sur 3V3 | Matériel uniquement |

@@ -1,4 +1,4 @@
-# Émulation embarquée • Wokwi et AVR8js
+# Émulation embarquée - Wokwi et AVR8js
 
 Le mode embarqué permet d’essayer la chaîne série sans monter les deux cartes. La [fiche d’essai](STGS_Essais_embarques.pdf) résume les résultats. Les commandes partent de la racine du dépôt sous Linux, avec Python 3.10+ et le port UDP local 9000 libre.
 
@@ -99,4 +99,4 @@ wokwi-cli lint
 wokwi-cli --timeout 10000 --expect-text "R,1,"
 ```
 
-[Configuration Wokwi](https://docs.wokwi.com/vscode/project-config) · [HC-SR04](https://docs.wokwi.com/parts/wokwi-hc-sr04) · [AVR8js](https://github.com/wokwi/avr8js)
+[Configuration Wokwi](https://docs.wokwi.com/vscode/project-config) - [HC-SR04](https://docs.wokwi.com/parts/wokwi-hc-sr04) - [AVR8js](https://github.com/wokwi/avr8js)

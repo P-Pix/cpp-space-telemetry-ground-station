@@ -10,23 +10,23 @@ Je me suis surtout intéressé à une question : **comment recevoir, décoder et
 
 | Mode | Trajet des données | Démarrage |
 | --- | --- | --- |
-| Simulation complète | Simulateur C++ → TCP, UDP ou fichier STGF → station sol | [Démo sans matériel](#essayer-le-projet) |
-| Émulation embarquée | Projet Wokwi interactif ou deux AVR sous AVR8js → ports série virtuels → station sol | [Démarrage et résultats](docs/EMULATION.md) |
-| Banc Arduino | HC-SR04 → Uno TX → radio nRF24L01+ → Uno RX → USB → passerelle C++ → station sol | [Montage et commandes des deux PC](docs/ARDUINO.md) |
+| Simulation complète | Simulateur C++ -> TCP, UDP ou fichier STGF -> station sol | [Démo sans matériel](#essayer-le-projet) |
+| Émulation embarquée | Projet Wokwi interactif ou deux AVR sous AVR8js -> ports série virtuels -> station sol | [Démarrage et résultats](docs/EMULATION.md) |
+| Banc Arduino | HC-SR04 -> Uno TX -> radio nRF24L01+ -> Uno RX -> USB -> passerelle C++ -> station sol | [Montage et commandes des deux PC](docs/ARDUINO.md) |
 
-[Fiche d’essai en une page](docs/STGS_Essais_embarques.pdf) · [Journaux des essais](docs/essais_avr/)
+[Fiche d’essai en une page](docs/STGS_Essais_embarques.pdf) - [Journaux des essais](docs/essais_avr/)
 
 Les essais hors ligne exécutent les firmwares Arduino sous AVR8js. La liaison radio est modélisée. Le projet Wokwi a été compilé et son schéma contrôlé. Les résultats publiés proviennent du banc local.
 
 Le PC satellite journalise aussi les émissions par USB. Les deux PC peuvent rester déconnectés du réseau pendant la démo. Le montage est prévu pour un essai sur table. Les firmwares ont été compilés et le logiciel testé sur ports virtuels. Les mesures physiques restent à valider.
 
-[Montage modifiable Cirkit Designer](hardware/cirkit/STGS_Uno_Cirkit.ckt) · [Instructions d’import](docs/ARDUINO.md)
+[Montage modifiable Cirkit Designer](hardware/cirkit/STGS_Uno_Cirkit.ckt) - [Instructions d’import](docs/ARDUINO.md)
 
-[Dépannage et essais des obstacles](docs/INCIDENTS_ARDUINO.md) · [Schéma par broche](docs/STGS_UNO.svg)
+[Dépannage et essais des obstacles](docs/INCIDENTS_ARDUINO.md) - [Schéma par broche](docs/STGS_UNO.svg)
 
 ![Montage TX et RX dans Cirkit](docs/STGS_Cirkit.png)
 
-[Du câblage au code C++](docs/INTEGRATION_MATERIELLE.md) · [Présentation technique PDF](docs/STGS_Presentation_technique.pdf)
+[Du câblage au code C++](docs/INTEGRATION_MATERIELLE.md) - [Présentation technique PDF](docs/STGS_Presentation_technique.pdf)
 
 ## Ce que fait le programme
 
