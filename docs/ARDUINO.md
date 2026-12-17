@@ -1,4 +1,6 @@
-# STGS sur table - Deux Uno et deux PC Linux
+# STGS sur table • Deux Uno et deux PC Linux
+
+[Émulation Wokwi et essais AVR8js](EMULATION.md) · [Résultats en une page](STGS_Essais_embarques.pdf)
 
 Le capteur mesure la distance à une cible dans l’air. Une carte envoie la mesure par radio et fournit au PC A une trace de chaque tentative. L’autre carte transmet au PC B ce qu’elle reçoit. On peut ainsi vérifier la même mesure aux deux extrémités, puis la rejouer sans les cartes.
 
@@ -6,7 +8,7 @@ Pour une démonstration sans électronique, suivre [la simulation C++](../README
 
 ## Ouvrir le montage dans Cirkit Designer
 
-Décompresser l’archive. Dans [Cirkit Designer](https://app.cirkitdesigner.com/project/), choisir **File -> Import -> Import Local Cirkit File -> Open As New File**, puis sélectionner [STGS_Uno_Cirkit.ckt](../hardware/cirkit/STGS_Uno_Cirkit.ckt). Utiliser la commande de recentrage puis dézoomer si nécessaire.
+Décompresser l’archive. Dans [Cirkit Designer](https://app.cirkitdesigner.com/project/), choisir **File → Import → Import Local Cirkit File → Open As New File**, puis sélectionner [STGS_Uno_Cirkit.ckt](../hardware/cirkit/STGS_Uno_Cirkit.ckt). Utiliser la commande de recentrage puis dézoomer si nécessaire.
 
 À gauche, le satellite TX avec le capteur. À droite, la station RX. Les deux ensembles sont indépendants. Les croisements sans point de jonction ne relient pas les fils. Le fichier utilise sept composants du catalogue Cirkit. Les deux Arduino UNO, les deux condensateurs électrolytiques de 10 µF et le HC-SR04 utilisent les références Cirkit. Les deux radios utilisent la [référence communautaire nRF24L01](https://docs.cirkitdesigner.com/component/071b98b4-66d8-4e92-b899-c36bb9b5a631/nrf24l01) pour le brochage du module standard nRF24L01+ à antenne imprimée. Le modèle permet d’éditer les connexions. Les deux firmwares restent dans hardware. La liaison radio et les effets des obstacles sont à tester sur le banc physique.
 
@@ -82,14 +84,14 @@ Adapter PORT, par exemple à /dev/ttyUSB0. Répéter l’export dans chaque nouv
 
 ## 4. Flasher et écouter
 
-Sur **PC B - station sol** en premier.
+Sur **PC B • station sol** en premier.
 
 ```bash
 arduino-cli compile -b arduino:avr:uno --libraries hardware/libraries hardware/ground
 arduino-cli upload -p "$PORT" -b arduino:avr:uno hardware/ground
 ```
 
-Sur **PC A - satellite** ensuite.
+Sur **PC A • satellite** ensuite.
 
 ```bash
 arduino-cli compile -b arduino:avr:uno --libraries hardware/libraries hardware/satellite
@@ -108,20 +110,20 @@ La station affiche `# RX ready` puis attend le satellite. Une ligne d’exemple 
 
 Utiliser des noms de fichiers neufs à chaque essai. Les commandes écrasent les anciennes captures du même nom. Chaque PC écrit dans son propre répertoire de travail. Aucun routage IP entre les deux machines n’est requis.
 
-**PC B, terminal 1** - démarrer la station historique.
+**PC B, terminal 1** • démarrer la station historique.
 
 ```bash
 ./build/stgs_ground_station --udp --bind 127.0.0.1 --port 9000 --output station.csv
 ```
 
-**PC B, terminal 2** - ouvrir le port série du récepteur et attendre quelques secondes.
+**PC B, terminal 2** • ouvrir le port série du récepteur et attendre quelques secondes.
 
 ```bash
 export PORT=/dev/ttyACM0
 ./build/stgs_uno rx "$PORT" --udp --record sol.stgf | tee rx.csv
 ```
 
-**PC A** - démarrer le journal de référence. Pour bien délimiter le début de l’essai, mettre le satellite sous tension après le démarrage du récepteur ou presser RESET sur le satellite juste avant cette commande.
+**PC A** • démarrer le journal de référence. Pour bien délimiter le début de l’essai, mettre le satellite sous tension après le démarrage du récepteur ou presser RESET sur le satellite juste avant cette commande.
 
 ```bash
 export PORT=/dev/ttyACM0
@@ -181,4 +183,4 @@ Commencer avec les radios à environ un mètre. Maintenir une cible large, plane
 
 ## Références techniques
 
-[Brochage Uno R3](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf) - [Spécification nRF24L01+](https://docs-be.nordicsemi.com/bundle/nRF24L01P_PS_v1.0/raw/resource/enus/nRF24L01P_PS_v1.0.pdf) - [Dépannage RF24](https://rf24.readthedocs.io/en/stable/md_COMMON__ISSUES.html) - [Fiche HC-SR04](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) - [Arduino CLI](https://arduino.github.io/arduino-cli/latest/commands/arduino-cli_upload/)
+[Brochage Uno R3](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf) · [Spécification nRF24L01+](https://docs-be.nordicsemi.com/bundle/nRF24L01P_PS_v1.0/raw/resource/enus/nRF24L01P_PS_v1.0.pdf) · [Dépannage RF24](https://rf24.readthedocs.io/en/stable/md_COMMON__ISSUES.html) · [Fiche HC-SR04](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) · [Arduino CLI](https://arduino.github.io/arduino-cli/latest/commands/arduino-cli_upload/)

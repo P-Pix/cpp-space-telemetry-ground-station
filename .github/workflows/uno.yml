@@ -13,3 +13,17 @@ jobs:
           for role in satellite ground; do
             arduino-cli compile -b arduino:avr:uno --libraries hardware/libraries hardware/$role
           done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test Arduino firmware and native C++ station
+        run: |
+          python -m pip install pyserial==3.5
+          npm ci --prefix emulation/avr --ignore-scripts
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target stgs_uno stgs_ground_station -j2
+          bash emulation/build.sh --all
+          bash emulation/verify.sh

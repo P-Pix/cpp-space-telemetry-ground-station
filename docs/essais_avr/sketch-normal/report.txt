@@ -1,0 +1,6 @@
+TX logged: 12 | matched: 12 | absent at RX: 0 (0.00%) | RX only: 0
+TX without ACK: 0
+Received despite missing ACK: 0
+Echo mismatches: 0
+First missing sequences: []
+UDP and STGF replay exports identical

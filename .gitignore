@@ -14,3 +14,13 @@ build-*/
 /rx.csv
 /station.csv
 /rejeu.csv
+
+# Wokwi wiring and locked AVR emulator dependencies are source files.
+!emulation/wokwi/diagram.json
+!emulation/avr/package.json
+!emulation/avr/package-lock.json
+emulation/avr/node_modules/
+emulation/runs/
+!docs/essais_avr/*/*.stgf
+!docs/essais_avr/*/*.log
+/.venv/

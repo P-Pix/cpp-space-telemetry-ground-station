@@ -164,11 +164,11 @@ Code responsable
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-TX D6 -> TRIG & Impulsion de 10 µs & \texttt{satellite.ino},
+TX D6 → TRIG & Impulsion de 10 µs & \texttt{satellite.ino},
 \texttt{loop()} \\
 TX D7 ← ECHO & Durée de retour, timeout 30 ms & \texttt{pulseIn()} \\
 TX 5 V et GND & Alimentation HC-SR04 & Matériel uniquement \\
-D9 -> CE, D10 -> CSN & Commande radio & \texttt{RF24\ radio(9,\ 10)} \\
+D9 → CE, D10 → CSN & Commande radio & \texttt{RF24\ radio(9,\ 10)} \\
 D11 MOSI, D12 MISO, D13 SCK & Bus SPI matériel des Uno R3 &
 \texttt{SPI.h}, bibliothèque RF24 \\
 3V3 et GND & Alimentation de chaque radio & Matériel uniquement \\
@@ -256,7 +256,7 @@ Voir \href{ARDUINO.md}{montage et commandes} et
 réaliser ; la capture Cirkit ne constitue pas une preuve de
 fonctionnement électrique ou radio.
 
-\section{STGS sur table - Deux Uno et deux PC
+\section{STGS sur table • Deux Uno et deux PC
 Linux}\label{stgs-sur-table-deux-uno-et-deux-pc-linux}
 
 Le capteur mesure la distance à une cible dans l'air. Une carte envoie
@@ -274,7 +274,7 @@ Designer}\label{ouvrir-le-montage-dans-cirkit-designer}
 
 Décompresser l'archive. Dans
 \href{https://app.cirkitdesigner.com/project/}{Cirkit Designer}, choisir
-\textbf{File -> Import -> Import Local Cirkit File -> Open As New File},
+\textbf{File → Import → Import Local Cirkit File → Open As New File},
 puis sélectionner
 \href{../hardware/cirkit/STGS_Uno_Cirkit.ckt}{STGS\_Uno\_Cirkit.ckt}.
 Utiliser la commande de recentrage puis dézoomer si nécessaire.
@@ -428,7 +428,7 @@ téléversement remplace le programme de la carte choisie.
 
 \subsection{4. Flasher et écouter}\label{flasher-et-uxe9couter}
 
-Sur \textbf{PC B - station sol} en premier.
+Sur \textbf{PC B • station sol} en premier.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -437,7 +437,7 @@ Sur \textbf{PC B - station sol} en premier.
 \end{Highlighting}
 \end{Shaded}
 
-Sur \textbf{PC A - satellite} ensuite.
+Sur \textbf{PC A • satellite} ensuite.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -469,7 +469,7 @@ Utiliser des noms de fichiers neufs à chaque essai. Les commandes
 propre répertoire de travail. Aucun routage IP entre les deux machines
 n'est requis.
 
-\textbf{PC B, terminal 1} - démarrer la station historique.
+\textbf{PC B, terminal 1} • démarrer la station historique.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -477,7 +477,7 @@ n'est requis.
 \end{Highlighting}
 \end{Shaded}
 
-\textbf{PC B, terminal 2} - ouvrir le port série du récepteur et
+\textbf{PC B, terminal 2} • ouvrir le port série du récepteur et
 attendre quelques secondes.
 
 \begin{Shaded}
@@ -487,7 +487,7 @@ attendre quelques secondes.
 \end{Highlighting}
 \end{Shaded}
 
-\textbf{PC A} - démarrer le journal de référence. Pour bien délimiter le
+\textbf{PC A} • démarrer le journal de référence. Pour bien délimiter le
 début de l'essai, mettre le satellite sous tension après le démarrage du
 récepteur ou presser RESET sur le satellite juste avant cette commande.
 
@@ -656,17 +656,17 @@ relancer avec de nouveaux fichiers. \\
 \subsection{Références techniques}\label{ruxe9fuxe9rences-techniques}
 
 \href{https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf}{Brochage
-Uno R3} -
+Uno R3} ·
 \href{https://docs-be.nordicsemi.com/bundle/nRF24L01P_PS_v1.0/raw/resource/enus/nRF24L01P_PS_v1.0.pdf}{Spécification
-nRF24L01+} -
+nRF24L01+} ·
 \href{https://rf24.readthedocs.io/en/stable/md_COMMON__ISSUES.html}{Dépannage
-RF24} -
+RF24} ·
 \href{https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf}{Fiche
-HC-SR04} -
+HC-SR04} ·
 \href{https://arduino.github.io/arduino-cli/latest/commands/arduino-cli_upload/}{Arduino
 CLI}
 
-\section{STGS - Incidents possibles et essais sur
+\section{STGS • Incidents possibles et essais sur
 table}\label{stgs-incidents-possibles-et-essais-sur-table}
 
 Ces scénarios donnent des hypothèses à vérifier sur le banc. Les
@@ -857,14 +857,14 @@ examiner les deux journaux avant d'attribuer la perte à la radio.
 \tightlist
 \item
   \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6211019/}{Effet du
-  corps humain sur les liaisons à 2,4 GHz} - Étude de propagation, sans
+  corps humain sur les liaisons à 2,4 GHz} • Étude de propagation, sans
   prédiction chiffrée pour une main sur ce banc.
 \item
   \href{https://rf24.readthedocs.io/en/stable/md_COMMON__ISSUES.html}{RF24
-  - Common issues} - Accusés de réception et alimentation.
+  • Common issues} • Accusés de réception et alimentation.
 \item
   \href{https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf}{Fiche
-  du HC-SR04} - Impulsions et mesure de distance.
+  du HC-SR04} • Impulsions et mesure de distance.
 \end{itemize}
 
 \end{document}

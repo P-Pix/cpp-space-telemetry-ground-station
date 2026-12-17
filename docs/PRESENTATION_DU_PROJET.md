@@ -1,5 +1,7 @@
 # Pourquoi j'ai fait STGS
 
+[Émulation Wokwi et essais AVR8js](EMULATION.md) · [Résultats en une page](STGS_Essais_embarques.pdf)
+
 STGS signifie *Space Telemetry Ground Station*. C'est un projet personnel C++20, développé pour Linux, qui traite des données issues d'un simulateur ou d'un banc radio à deux Arduino Uno.
 
 Le thème spatial me plaît, mais l'intérêt du projet est surtout dans le fonctionnement interne. Je voulais quelque chose de plus concret qu'un simple exemple de socket : recevoir des octets, retrouver les trames, vérifier leur intégrité, les faire passer dans plusieurs threads et pouvoir rejouer exactement une série de mesures pour vérifier le comportement du programme.

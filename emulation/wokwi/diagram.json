@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "STGS",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 140, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -85, "left": 44, "attrs": { "distance": "100" } },
+    { "type": "wokwi-slide-switch", "id": "faults", "top": 42, "left": 315, "attrs": {} },
+    { "type": "wokwi-text", "id": "label", "top": 6, "left": 263, "attrs": { "text": "Normal  /  Pertes" } }
+  ],
+  "connections": [
+    ["uno:6", "sonar:TRIG", "green", ["v-48","h-38.4"]],
+    ["uno:7", "sonar:ECHO", "blue", ["v-67.2"]],
+    ["uno:5V", "sonar:VCC", "red", ["v28.8","h-211.2","v-307.2"]],
+    ["uno:GND.1", "sonar:GND", "black", ["v-28.8"]],
+    ["uno:4", "faults:2", "purple", ["v-38.4","h115.2"]],
+    ["uno:GND.2", "faults:3", "black", ["v19.2","h192"]]
+  ],
+  "dependencies": {}
+}

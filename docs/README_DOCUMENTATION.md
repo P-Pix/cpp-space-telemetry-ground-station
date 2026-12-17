@@ -1,5 +1,7 @@
 # Documentation STGS
 
+[Émulation Wokwi et essais AVR8js](EMULATION.md) · [Résultats en une page](STGS_Essais_embarques.pdf)
+
 Il y a deux niveaux de documentation dans ce dossier. Les fichiers Markdown sont là pour retrouver rapidement une décision de conception ou une commande. Les PDF et leurs sources LaTeX vont beaucoup plus loin dans le détail des chemins d'exécution et des options CLI.
 
 ## Pour commencer

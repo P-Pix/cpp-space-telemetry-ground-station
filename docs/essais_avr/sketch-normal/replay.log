@@ -1,0 +1,45 @@
+
+[ GROUND STATION STARTUP ]
+------------------------------------------------------------------------
+  input: replay /tmp/tmp.dDrt3nVppC/sketch-normal/rx.stgf
+  decoder workers: 2
+  queue capacity: 1024
+  output: /tmp/tmp.dDrt3nVppC/sketch-normal/replay.csv
+  signal filter: sine-projection
+  health critical hysteresis: 8 -> 3
+
+[ PIPELINE ]
+------------------------------------------------------------------------
+  stage 1: network/replay -> bounded raw queue
+  stage 2: parallel FrameCodec + CRC validation
+  stage 3: sequence reorder -> deterministic health/export
+  stage 4: STGA message/signal decode -> terminal rendering
+
+[ RECEPTION ]
+------------------------------------------------------------------------
+2026-12-17T15:25:51.090Z [INFO] replay started from /tmp/tmp.dDrt3nVppC/sketch-normal/rx.stgf
+2026-12-17T15:25:51.090Z [INFO] replay completed
+[MESSAGE] sat=1 seq=0 text="HC-SR04 role=R mm=298 quality=ok echo_us=1729 uptime_ms=2 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=1 text="HC-SR04 role=R mm=597 quality=ok echo_us=3462 uptime_ms=204 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=2 text="HC-SR04 role=R mm=994 quality=ok echo_us=5765 uptime_ms=406 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=3 text="HC-SR04 role=R mm=298 quality=ok echo_us=1729 uptime_ms=608 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=4 text="HC-SR04 role=R mm=596 quality=ok echo_us=3457 uptime_ms=811 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=5 text="HC-SR04 role=R mm=994 quality=ok echo_us=5765 uptime_ms=1013 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=6 text="HC-SR04 role=R mm=298 quality=ok echo_us=1729 uptime_ms=1215 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=7 text="HC-SR04 role=R mm=596 quality=ok echo_us=3457 uptime_ms=1417 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=8 text="HC-SR04 role=R mm=994 quality=ok echo_us=5764 uptime_ms=1619 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=9 text="HC-SR04 role=R mm=298 quality=ok echo_us=1729 uptime_ms=1821 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=10 text="HC-SR04 role=R mm=596 quality=ok echo_us=3457 uptime_ms=2023 ack=NA temp=NA batt=NA"
+[MESSAGE] sat=1 seq=11 text="HC-SR04 role=R mm=994 quality=ok echo_us=5765 uptime_ms=2225 ack=NA temp=NA batt=NA"
+
+[ GROUND STATION SUMMARY ]
+------------------------------------------------------------------------
+  received: 12
+  decoded: 12
+  rejected: 0
+  written: 12
+  application errors: 0
+  station state: NOMINAL
+  rejection rate: 0.000000
+  output: /tmp/tmp.dDrt3nVppC/sketch-normal/replay.csv
+2026-12-17T15:25:51.091Z [INFO] summary received=12 decoded=12 rejected=0 written=12 application_errors=0 station_state=NOMINAL rejection_rate=0 output=/tmp/tmp.dDrt3nVppC/sketch-normal/replay.csv

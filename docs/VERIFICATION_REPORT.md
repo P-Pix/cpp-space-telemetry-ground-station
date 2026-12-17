@@ -1,5 +1,7 @@
 # STGS — contrôles techniques antérieurs
 
+[Émulation Wokwi et essais AVR8js](EMULATION.md) · [Résultats en une page](STGS_Essais_embarques.pdf)
+
 Ce fichier rassemble les contrôles réalisés lors d'une revue précédente du projet : compilations GCC/Clang, tests, sanitizers, scénarios réseau et benchmark. Je le conserve pour pouvoir retrouver ce qui avait été testé, mais il ne faut pas le confondre avec les [essais du 2 novembre 2026](VERIFICATIONS_2026-11-02.md), dont le périmètre est différent.
 
 Il s'agit de vérifications logicielles sur un démonstrateur C++/Linux, pas d'une qualification pour un système spatial.
