@@ -1,4 +1,4 @@
-# STGS sur table • Deux Uno et deux PC Linux
+# STGS sur table - Deux Uno et deux PC Linux
 
 Le capteur mesure la distance à une cible dans l’air. Une carte envoie la mesure par radio et fournit au PC A une trace de chaque tentative. L’autre carte transmet au PC B ce qu’elle reçoit. On peut ainsi vérifier la même mesure aux deux extrémités, puis la rejouer sans les cartes.
 
@@ -82,14 +82,14 @@ Adapter PORT, par exemple à /dev/ttyUSB0. Répéter l’export dans chaque nouv
 
 ## 4. Flasher et écouter
 
-Sur **PC B • station sol** en premier.
+Sur **PC B - station sol** en premier.
 
 ```bash
 arduino-cli compile -b arduino:avr:uno --libraries hardware/libraries hardware/ground
 arduino-cli upload -p "$PORT" -b arduino:avr:uno hardware/ground
 ```
 
-Sur **PC A • satellite** ensuite.
+Sur **PC A - satellite** ensuite.
 
 ```bash
 arduino-cli compile -b arduino:avr:uno --libraries hardware/libraries hardware/satellite
@@ -108,20 +108,20 @@ La station affiche `# RX ready` puis attend le satellite. Une ligne d’exemple 
 
 Utiliser des noms de fichiers neufs à chaque essai. Les commandes écrasent les anciennes captures du même nom. Chaque PC écrit dans son propre répertoire de travail. Aucun routage IP entre les deux machines n’est requis.
 
-**PC B, terminal 1** • démarrer la station historique.
+**PC B, terminal 1** - démarrer la station historique.
 
 ```bash
 ./build/stgs_ground_station --udp --bind 127.0.0.1 --port 9000 --output station.csv
 ```
 
-**PC B, terminal 2** • ouvrir le port série du récepteur et attendre quelques secondes.
+**PC B, terminal 2** - ouvrir le port série du récepteur et attendre quelques secondes.
 
 ```bash
 export PORT=/dev/ttyACM0
 ./build/stgs_uno rx "$PORT" --udp --record sol.stgf | tee rx.csv
 ```
 
-**PC A** • démarrer le journal de référence. Pour bien délimiter le début de l’essai, mettre le satellite sous tension après le démarrage du récepteur ou presser RESET sur le satellite juste avant cette commande.
+**PC A** - démarrer le journal de référence. Pour bien délimiter le début de l’essai, mettre le satellite sous tension après le démarrage du récepteur ou presser RESET sur le satellite juste avant cette commande.
 
 ```bash
 export PORT=/dev/ttyACM0

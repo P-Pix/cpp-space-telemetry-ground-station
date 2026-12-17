@@ -1,4 +1,4 @@
-# STGS • Incidents possibles et essais sur table
+# STGS - Incidents possibles et essais sur table
 
 Ces scénarios donnent des hypothèses à vérifier sur le banc. Les comportements radio dépendent de la distance, de l’environnement et de la position des antennes. Aucun taux de perte n’est garanti.
 
@@ -62,6 +62,6 @@ Le PC A enregistre les séquences 40, 41, 42 et 43. Le PC B reçoit 40, 42 et 43
 
 ### Repères
 
-- [Effet du corps humain sur les liaisons à 2,4 GHz](https://pmc.ncbi.nlm.nih.gov/articles/PMC6211019/) • Étude de propagation, sans prédiction chiffrée pour une main sur ce banc.
-- [RF24 • Common issues](https://rf24.readthedocs.io/en/stable/md_COMMON__ISSUES.html) • Accusés de réception et alimentation.
-- [Fiche du HC-SR04](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) • Impulsions et mesure de distance.
+- [Effet du corps humain sur les liaisons à 2,4 GHz](https://pmc.ncbi.nlm.nih.gov/articles/PMC6211019/) - Étude de propagation, sans prédiction chiffrée pour une main sur ce banc.
+- [RF24 - Common issues](https://rf24.readthedocs.io/en/stable/md_COMMON__ISSUES.html) - Accusés de réception et alimentation.
+- [Fiche du HC-SR04](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf) - Impulsions et mesure de distance.
