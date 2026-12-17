@@ -4,7 +4,10 @@
 
 STGS is a small C++20/Linux telemetry project. I use it to explore a complete data path, from network bytes to an exported measurement. The parts I pay most attention to are framing, parsing, memory ownership and the behavior of the pipeline when several threads are involved.
 
-It runs against a simulator, not spacecraft hardware. There is no CCSDS implementation, RF demodulation, authentication or mission-specific qualification here. This document describes the code as it currently works.
+It runs against a simulator or a terrestrial two-Uno radio bench, not spacecraft hardware. See [hardware integration](INTEGRATION_MATERIELLE.md) for the wiring-to-code mapping.
+
+![Cirkit wiring](STGS_Cirkit.png)
+ There is no CCSDS implementation, RF demodulation, authentication or mission-specific qualification here. This document describes the code as it currently works.
 
 ## 2. Layered architecture
 

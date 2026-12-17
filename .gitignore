@@ -10,3 +10,7 @@ build-*/
 .cache/
 .vscode/
 .idea/
+/tx.csv
+/rx.csv
+/station.csv
+/rejeu.csv

@@ -1,0 +1,15 @@
+name: Arduino Uno
+on: [push, pull_request]
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr@1.8.8
+          arduino-cli lib install RF24@1.6.2
+          for role in satellite ground; do
+            arduino-cli compile -b arduino:avr:uno --libraries hardware/libraries hardware/$role
+          done

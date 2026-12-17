@@ -1,0 +1,337 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{french}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={fr},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Pourquoi j'ai fait STGS}\label{pourquoi-jai-fait-stgs}
+
+STGS signifie \emph{Space Telemetry Ground Station}. C'est un projet
+personnel C++20, développé pour Linux, qui traite des données issues
+d'un simulateur ou d'un banc radio à deux Arduino Uno.
+
+Le thème spatial me plaît, mais l'intérêt du projet est surtout dans le
+fonctionnement interne. Je voulais quelque chose de plus concret qu'un
+simple exemple de socket : recevoir des octets, retrouver les trames,
+vérifier leur intégrité, les faire passer dans plusieurs threads et
+pouvoir rejouer exactement une série de mesures pour vérifier le
+comportement du programme.
+
+\subsection{Le banc matériel}\label{le-banc-matuxe9riel}
+
+\begin{figure}
+\centering
+\includegraphics{STGS_Cirkit.png}
+\caption{Montage Cirkit Designer --- satellite TX et station RX}
+\end{figure}
+
+Le satellite mesure une distance, transmet le paquet par radio et
+journalise ses émissions sur un PC. Le récepteur transmet les mesures à
+un second PC, qui les injecte dans le moteur STGS. Le mode simulation
+reste disponible indépendamment.
+\href{INTEGRATION_MATERIELLE.md}{Correspondance entre montage et code}.
+
+\subsection{Le scénario}\label{le-scuxe9nario}
+
+Un simulateur produit des trames de télémétrie. La station peut les
+recevoir en TCP, en UDP ou les relire dans un fichier binaire. Une fois
+la trame reconstituée, un décodeur contrôle ses champs et son CRC. La
+station conserve les résultats dans l'ordre d'arrivée et les exporte en
+CSV ou JSON.
+
+J'ai ajouté deux types de contenu au-delà des mesures classiques : des
+messages texte et des blocs de signal sinusoïdal avec du bruit. Ça
+permet de montrer la différence entre \textbf{une trame abîmée}, qui
+doit être rejetée, et \textbf{une mesure bruitée contenue dans une trame
+valide}, qui doit être interprétée.
+
+\subsection{Les choix que je trouve les plus
+instructifs}\label{les-choix-que-je-trouve-les-plus-instructifs}
+
+\subsubsection{TCP ne donne pas des messages
+complets}\label{tcp-ne-donne-pas-des-messages-complets}
+
+Une lecture de socket ne correspond pas forcément à une trame. J'utilise
+donc un extracteur par connexion, capable de conserver des octets
+incomplets et de reprendre après une structure manifestement invalide.
+C'est dans \texttt{src/NetworkServerTcp.cpp} et
+\texttt{src/FrameCodec.cpp}.
+
+\subsubsection{Plusieurs threads, un résultat
+prévisible}\label{plusieurs-threads-un-ruxe9sultat-pruxe9visible}
+
+Le décodage peut se faire sur plusieurs workers. Mais je ne voulais pas
+que changer \texttt{-\/-decoder-threads} change l'ordre du CSV. Chaque
+candidat reçoit son numéro de séquence avant le traitement parallèle,
+puis un seul writer attend et écrit les résultats dans cet ordre. Le
+mécanisme se trouve dans
+\texttt{apps/ground\_station/GroundStationWorkers.cpp}.
+
+\subsubsection{Pouvoir reproduire un
+problème}\label{pouvoir-reproduire-un-probluxe8me}
+
+Les captures STGF gardent les trames binaires complètes, CRC compris. La
+station peut donc relire les mêmes octets sans relancer le simulateur ou
+ouvrir de socket. C'est pratique pour comparer plusieurs réglages et
+isoler un problème de décodage.
+
+\subsection{Ce que le projet montre, et ce qu'il ne montre
+pas}\label{ce-que-le-projet-montre-et-ce-quil-ne-montre-pas}
+
+On y trouve du C++ moderne, des sockets POSIX, des files synchronisées,
+un petit protocole binaire, des tests réseau en loopback et du
+traitement numérique. Les choix sont visibles dans le code, et il y a
+des commandes pour les reproduire.
+
+Le \href{ARDUINO.md}{banc Arduino} ajoute une liaison radio terrestre.
+Les modules nRF24L01+ assurent la modulation et la démodulation. Le
+logiciel exploite les paquets reçus sans accéder au signal RF brut. STGS
+reste un démonstrateur, sans CCSDS, authentification ni garantie temps
+réel.
+
+\subsection{Pour voir le projet
+fonctionner}\label{pour-voir-le-projet-fonctionner}
+
+Le plus rapide est de lancer \texttt{bash\ scripts/verify\_demo.sh}
+après compilation. Le script exécute les tests puis compare deux exports
+d'une même capture avec 1 et 8 threads de décodage.
+
+Pour regarder les parties les plus intéressantes du code :
+
+\begin{itemize}
+\tightlist
+\item
+  \href{../src/FrameCodec.cpp}{\texttt{FrameCodec.cpp}} : parsing, CRC
+  et extraction de trames.
+\item
+  \href{../src/NetworkServerTcp.cpp}{\texttt{NetworkServerTcp.cpp}} :
+  réception TCP et clients multiples.
+\item
+  \href{../include/stgs/BlockingQueue.hpp}{\texttt{BlockingQueue.hpp}} :
+  transfert de données et arrêt des files.
+\item
+  \href{../apps/ground_station/GroundStationWorkers.cpp}{\texttt{GroundStationWorkers.cpp}}
+  : décodage parallèle et restitution ordonnée.
+\item
+  \href{../src/Replay.cpp}{\texttt{Replay.cpp}} : lecture/écriture des
+  captures.
+\end{itemize}
+
+Les \href{NOTES_TECHNIQUES.md}{notes techniques} expliquent le
+raisonnement plus en détail, y compris les limites que je voudrais
+traiter ensuite.
+
+\section{Du montage au code}\label{du-montage-au-code}
+
+\begin{figure}
+\centering
+\includegraphics{STGS_Cirkit.png}
+\caption{Montage Cirkit Designer fourni par l'auteur : TX à gauche, RX à
+droite}
+\end{figure}
+
+Le banc est une maquette terrestre de télémétrie, pas un satellite
+qualifié. Les deux PC sont reliés chacun à leur Uno par USB (non
+représenté sur la capture). Aucun câble ne relie les deux segments. La
+liaison intersegment est radio à 2,4 GHz. Le HC-SR04 mesure une distance
+dans l'air ; il ne transmet pas les données à la station sol et ne
+fonctionnerait pas dans le vide.
+
+\subsection{Correspondance électrique et
+logicielle}\label{correspondance-uxe9lectrique-et-logicielle}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Connexion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fonction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Code responsable
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TX D6 -> TRIG & Impulsion de 10 µs & \texttt{satellite.ino},
+\texttt{loop()} \\
+TX D7 ← ECHO & Durée de retour, timeout 30 ms & \texttt{pulseIn()} \\
+TX 5 V et GND & Alimentation HC-SR04 & Matériel uniquement \\
+D9 -> CE, D10 -> CSN & Commande radio & \texttt{RF24\ radio(9,\ 10)} \\
+D11 MOSI, D12 MISO, D13 SCK & Bus SPI matériel des Uno R3 &
+\texttt{SPI.h}, bibliothèque RF24 \\
+3V3 et GND & Alimentation de chaque radio & Matériel uniquement \\
+10 µF en parallèle & Découplage local, + sur 3V3 & Matériel
+uniquement \\
+USB de chaque Uno & Journal série 115200 bauds & \texttt{report()},
+\texttt{configure()} \\
+\end{longtable}
+
+Le tableau de brochage d'ARDUINO.md fait foi : contrôler les
+inscriptions du module réel avant alimentation. Ne jamais connecter VCC
+de la radio nue au 5 V. Les deux masses restent indépendantes. IRQ est
+inutilisée, D0/D1 restent libres.
+
+\subsection{Chemin d'une mesure}\label{chemin-dune-mesure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{hardware/satellite/satellite.ino} déclenche le capteur et
+  mesure la durée de l'écho. La boucle vise une période de 200 ms. Un
+  timeout produit zéro, pas une distance nulle valide.
+\item
+  \texttt{hardware/libraries/StgsLink/StgsLink.h} définit le paquet AVR
+  de 12 octets : signature 16 bits, séquence 32 bits, uptime 32 bits,
+  écho 16 bits, en little-endian. Les radios partagent adresse STG01,
+  canal 76, débit 1 Mbit/s, CRC radio 16 bits et ACK automatique. La
+  modulation est assurée par le composant, pas par STGS.
+\item
+  Le TX appelle \texttt{radio.write()} puis
+  \texttt{report(\textquotesingle{}T\textquotesingle{},\ ...)}. Le PC
+  satellite reçoit le résultat de la tentative, même sans récepteur. Un
+  ACK manquant ne prouve pas que le paquet n'est pas arrivé.
+\item
+  \texttt{hardware/ground/ground.ino} interroge
+  \texttt{radio.available()}, lit le paquet et contrôle signature et
+  durée.
+  \texttt{report(\textquotesingle{}R\textquotesingle{},\ ...,\ 2)}
+  indique que l'état de l'ACK côté TX est inconnu.
+\item
+  \texttt{apps/uno.cpp} ouvre le port Linux, configure termios, lit par
+  \texttt{poll()} et \texttt{read()}, reconstitue les lignes, puis
+  \texttt{parse()} vérifie rôle, champs et CRC16. Les lignes invalides
+  sont rejetées.
+\item
+  \texttt{Sink::push()} détecte les doublons consécutifs et les trous de
+  séquence, convertit l'écho en millimètres et écrit le CSV. La plage
+  acceptée est 116--23200 µs ; 5800 µs donnent 1000 mm. Les trous ne
+  distinguent pas perte radio, perte série et démarrage tardif.
+\item
+  Si demandé, \texttt{encodeTextMessagePayload()} et
+  \texttt{encodeFrame()} construisent une trame STGS avec CRC32.
+  \texttt{FrameFileWriter} l'enregistre en STGF et/ou \texttt{sendto()}
+  l'envoie en UDP local au port 9000. Température et batterie ne sont
+  pas mesurées : les champs numériques historiques restent à zéro, le
+  texte indique NA.
+\item
+  La station sol existante reçoit cette trame comme celles du
+  simulateur, avec son pipeline de décodage et de restitution ordonnée.
+  Le rejeu STGF permet de reproduire le traitement sans matériel.
+\end{enumerate}
+
+\subsection{Trois intégrités
+distinctes}\label{trois-intuxe9grituxe9s-distinctes}
+
+Le CRC radio est géré par le nRF24L01+, le CRC16/CCITT-FALSE protège la
+ligne série, et le CRC32 protège la trame STGS créée sur le PC. Aucun de
+ces CRC ne constitue une authentification. Les captures STGF ne
+contiennent ni le signal RF brut ni les lignes série rejetées.
+
+\subsection{Essais à présenter}\label{essais-uxe0-pruxe9senter}
+
+Commencer à un mètre entre les radios, puis mesurer une cible à 30, 60
+et 100 cm. Comparer les CSV TX/RX sur une même session, sans reset.
+Déplacer ensuite la main devant le capteur : la distance doit varier.
+Placer la main entre les antennes sans toucher le capteur : la distance
+ne doit pas changer pour cette seule raison, mais les pertes ou ACK
+peuvent varier. À courte distance, aucun effet radio visible est
+également plausible. Les retransmissions peuvent masquer une
+perturbation. Aucun RSSI continu n'est enregistré par cette version.
+
+Voir \href{ARDUINO.md}{montage et commandes} et
+\href{INCIDENTS_ARDUINO.md}{incidents}. Les essais physiques restent à
+réaliser ; la capture Cirkit ne constitue pas une preuve de
+fonctionnement électrique ou radio.
+
+\end{document}

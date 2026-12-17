@@ -20,6 +20,13 @@ Pour les détails plus complets, j'ai conservé les documents de référence qui
 - [`VERIFICATION_REPORT.md`](VERIFICATION_REPORT.md) — compte rendu plus ancien des contrôles (à distinguer de la vérification datée ci-dessus).
 - [`SHOWCASE_GUIDE.md`](SHOWCASE_GUIDE.md) — autres scénarios de démonstration.
 
+## Banc matériel
+
+- [Montage et commandes](ARDUINO.md)
+- [Correspondance montage/code](INTEGRATION_MATERIELLE.md)
+- [Incidents et essais](INCIDENTS_ARDUINO.md)
+- [Volume 6 — intégration matérielle (PDF)](STGS_06_Integration_materielle.pdf)
+
 ## Manuels d'exécution
 
 Ces PDF documentent le trajet des commandes jusqu'aux classes C++ concernées. Je les ai laissés dans le dépôt avec leurs sources `.tex` :
@@ -31,7 +38,7 @@ Ces PDF documentent le trajet des commandes jusqu'aux classes C++ concernées. J
 | `STGS_03_Commandes_simulateur.pdf` | Options du simulateur |
 | `STGS_04_Diagnostics_build_tests_benchmark.pdf` | Build, diagnostic, tests, benchmark |
 | `STGS_05_Limites_invariants_entretien.pdf` | Limites et invariants discutables dans le code |
-| `STGS_Manuel_execution_complet.pdf` | Ensemble des cinq volumes |
+| `STGS_Manuel_execution_complet.pdf` | Ensemble des six volumes |
 
 Les deux revues de code historiques `stgs_code_review_recruiter_fr.pdf` et `stgs_code_review_recruiter_en.pdf` restent disponibles pour référence. Les notes Markdown plus courtes au-dessus reflètent mieux la présentation actuelle du projet.
 
@@ -45,10 +52,11 @@ latexmk -pdf STGS_02_Commandes_station_sol.tex
 latexmk -pdf STGS_03_Commandes_simulateur.tex
 latexmk -pdf STGS_04_Diagnostics_build_tests_benchmark.tex
 latexmk -pdf STGS_05_Limites_invariants_entretien.tex
+latexmk -pdf STGS_06_Integration_materielle.tex
 latexmk -pdf STGS_Manuel_execution_complet.tex
 ```
 
-Le manuel complet assemble les cinq PDF : il faut donc d'abord les compiler.
+Le manuel complet assemble les six PDF : il faut donc d'abord les compiler.
 
 ## Deux options à ne pas confondre
 

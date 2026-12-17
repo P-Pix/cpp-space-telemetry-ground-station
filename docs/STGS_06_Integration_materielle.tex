@@ -1,0 +1,870 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\usepackage{svg}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{french}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={fr},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Du montage au code}\label{du-montage-au-code}
+
+\begin{figure}
+\centering
+\includegraphics{STGS_Cirkit.png}
+\caption{Montage Cirkit Designer fourni par l'auteur : TX à gauche, RX à
+droite}
+\end{figure}
+
+Le banc est une maquette terrestre de télémétrie, pas un satellite
+qualifié. Les deux PC sont reliés chacun à leur Uno par USB (non
+représenté sur la capture). Aucun câble ne relie les deux segments. La
+liaison intersegment est radio à 2,4 GHz. Le HC-SR04 mesure une distance
+dans l'air ; il ne transmet pas les données à la station sol et ne
+fonctionnerait pas dans le vide.
+
+\subsection{Correspondance électrique et
+logicielle}\label{correspondance-uxe9lectrique-et-logicielle}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Connexion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fonction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Code responsable
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TX D6 -> TRIG & Impulsion de 10 µs & \texttt{satellite.ino},
+\texttt{loop()} \\
+TX D7 ← ECHO & Durée de retour, timeout 30 ms & \texttt{pulseIn()} \\
+TX 5 V et GND & Alimentation HC-SR04 & Matériel uniquement \\
+D9 -> CE, D10 -> CSN & Commande radio & \texttt{RF24\ radio(9,\ 10)} \\
+D11 MOSI, D12 MISO, D13 SCK & Bus SPI matériel des Uno R3 &
+\texttt{SPI.h}, bibliothèque RF24 \\
+3V3 et GND & Alimentation de chaque radio & Matériel uniquement \\
+10 µF en parallèle & Découplage local, + sur 3V3 & Matériel
+uniquement \\
+USB de chaque Uno & Journal série 115200 bauds & \texttt{report()},
+\texttt{configure()} \\
+\end{longtable}
+
+Le tableau de brochage d'ARDUINO.md fait foi : contrôler les
+inscriptions du module réel avant alimentation. Ne jamais connecter VCC
+de la radio nue au 5 V. Les deux masses restent indépendantes. IRQ est
+inutilisée, D0/D1 restent libres.
+
+\subsection{Chemin d'une mesure}\label{chemin-dune-mesure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{hardware/satellite/satellite.ino} déclenche le capteur et
+  mesure la durée de l'écho. La boucle vise une période de 200 ms. Un
+  timeout produit zéro, pas une distance nulle valide.
+\item
+  \texttt{hardware/libraries/StgsLink/StgsLink.h} définit le paquet AVR
+  de 12 octets : signature 16 bits, séquence 32 bits, uptime 32 bits,
+  écho 16 bits, en little-endian. Les radios partagent adresse STG01,
+  canal 76, débit 1 Mbit/s, CRC radio 16 bits et ACK automatique. La
+  modulation est assurée par le composant, pas par STGS.
+\item
+  Le TX appelle \texttt{radio.write()} puis
+  \texttt{report(\textquotesingle{}T\textquotesingle{},\ ...)}. Le PC
+  satellite reçoit le résultat de la tentative, même sans récepteur. Un
+  ACK manquant ne prouve pas que le paquet n'est pas arrivé.
+\item
+  \texttt{hardware/ground/ground.ino} interroge
+  \texttt{radio.available()}, lit le paquet et contrôle signature et
+  durée.
+  \texttt{report(\textquotesingle{}R\textquotesingle{},\ ...,\ 2)}
+  indique que l'état de l'ACK côté TX est inconnu.
+\item
+  \texttt{apps/uno.cpp} ouvre le port Linux, configure termios, lit par
+  \texttt{poll()} et \texttt{read()}, reconstitue les lignes, puis
+  \texttt{parse()} vérifie rôle, champs et CRC16. Les lignes invalides
+  sont rejetées.
+\item
+  \texttt{Sink::push()} détecte les doublons consécutifs et les trous de
+  séquence, convertit l'écho en millimètres et écrit le CSV. La plage
+  acceptée est 116--23200 µs ; 5800 µs donnent 1000 mm. Les trous ne
+  distinguent pas perte radio, perte série et démarrage tardif.
+\item
+  Si demandé, \texttt{encodeTextMessagePayload()} et
+  \texttt{encodeFrame()} construisent une trame STGS avec CRC32.
+  \texttt{FrameFileWriter} l'enregistre en STGF et/ou \texttt{sendto()}
+  l'envoie en UDP local au port 9000. Température et batterie ne sont
+  pas mesurées : les champs numériques historiques restent à zéro, le
+  texte indique NA.
+\item
+  La station sol existante reçoit cette trame comme celles du
+  simulateur, avec son pipeline de décodage et de restitution ordonnée.
+  Le rejeu STGF permet de reproduire le traitement sans matériel.
+\end{enumerate}
+
+\subsection{Trois intégrités
+distinctes}\label{trois-intuxe9grituxe9s-distinctes}
+
+Le CRC radio est géré par le nRF24L01+, le CRC16/CCITT-FALSE protège la
+ligne série, et le CRC32 protège la trame STGS créée sur le PC. Aucun de
+ces CRC ne constitue une authentification. Les captures STGF ne
+contiennent ni le signal RF brut ni les lignes série rejetées.
+
+\subsection{Essais à présenter}\label{essais-uxe0-pruxe9senter}
+
+Commencer à un mètre entre les radios, puis mesurer une cible à 30, 60
+et 100 cm. Comparer les CSV TX/RX sur une même session, sans reset.
+Déplacer ensuite la main devant le capteur : la distance doit varier.
+Placer la main entre les antennes sans toucher le capteur : la distance
+ne doit pas changer pour cette seule raison, mais les pertes ou ACK
+peuvent varier. À courte distance, aucun effet radio visible est
+également plausible. Les retransmissions peuvent masquer une
+perturbation. Aucun RSSI continu n'est enregistré par cette version.
+
+Voir \href{ARDUINO.md}{montage et commandes} et
+\href{INCIDENTS_ARDUINO.md}{incidents}. Les essais physiques restent à
+réaliser ; la capture Cirkit ne constitue pas une preuve de
+fonctionnement électrique ou radio.
+
+\section{STGS sur table • Deux Uno et deux PC
+Linux}\label{stgs-sur-table-deux-uno-et-deux-pc-linux}
+
+Le capteur mesure la distance à une cible dans l'air. Une carte envoie
+la mesure par radio et fournit au PC A une trace de chaque tentative.
+L'autre carte transmet au PC B ce qu'elle reçoit. On peut ainsi vérifier
+la même mesure aux deux extrémités, puis la rejouer sans les cartes.
+
+Pour une démonstration sans électronique, suivre
+\href{../README.md\#essayer-le-projet}{la simulation C++}. Les deux
+modes peuvent être utilisés séparément. Éviter de mélanger leurs flux
+sur le même port UDP pendant un essai.
+
+\subsection{Ouvrir le montage dans Cirkit
+Designer}\label{ouvrir-le-montage-dans-cirkit-designer}
+
+Décompresser l'archive. Dans
+\href{https://app.cirkitdesigner.com/project/}{Cirkit Designer}, choisir
+\textbf{File -> Import -> Import Local Cirkit File -> Open As New File},
+puis sélectionner
+\href{../hardware/cirkit/STGS_Uno_Cirkit.ckt}{STGS\_Uno\_Cirkit.ckt}.
+Utiliser la commande de recentrage puis dézoomer si nécessaire.
+
+À gauche, le satellite TX avec le capteur. À droite, la station RX. Les
+deux ensembles sont indépendants. Les croisements sans point de jonction
+ne relient pas les fils. Le fichier utilise sept composants du catalogue
+Cirkit. Les deux Arduino UNO, les deux condensateurs électrolytiques de
+10 µF et le HC-SR04 utilisent les références Cirkit. Les deux radios
+utilisent la
+\href{https://docs.cirkitdesigner.com/component/071b98b4-66d8-4e92-b899-c36bb9b5a631/nrf24l01}{référence
+communautaire nRF24L01} pour le brochage du module standard nRF24L01+ à
+antenne imprimée. Le modèle permet d'éditer les connexions. Les deux
+firmwares restent dans hardware. La liaison radio et les effets des
+obstacles sont à tester sur le banc physique.
+
+\begin{figure}
+\centering
+\includegraphics{STGS_Cirkit.png}
+\caption{Capture Cirkit Designer fournie par l'auteur}
+\end{figure}
+
+\href{INCIDENTS_ARDUINO.md}{Incidents prévisibles et protocole d'essai
+avec la main}
+
+\href{INTEGRATION_MATERIELLE.md}{Correspondance détaillée entre les
+broches, les firmwares et le traitement C++}
+
+\subsection{1. Préparer le matériel}\label{pruxe9parer-le-matuxe9riel}
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Quantité
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Élément
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+À vérifier
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & Arduino Uno R3, ATmega328P 5 V & Une par PC. La Uno R4 utilise une
+autre architecture. \\
+2 & Câbles USB de données adaptés aux Uno & Généralement USB-B côté
+R3 \\
+2 & Modules nRF24L01+ standard 3,3 V à antenne imprimée & Entrées
+logiques compatibles 5 V selon la fiche du module. Exclure les versions
+amplifiées PA/LNA de ce montage. \\
+2 & Condensateurs 10 µF, tension nominale ≥ 6,3 V & Un par radio,
+respecter la polarité \\
+1 & HC-SR04 5 V avec quatre broches & Uniquement pour la carte
+satellite \\
+2 lots & Fils courts et supports & Cavaliers mâle-femelle pour les
+radios à connecteur 2 × 4, petites plaques d'essai, fils mâle-mâle et
+éventuellement adaptateurs passifs 2 × 4 \\
+1 & Cible plane et règle graduée & Par exemple un carton rigide \\
+\end{longtable}
+
+\subsection{2. Câbler les deux
+côtés}\label{cuxe2bler-les-deux-cuxf4tuxe9s}
+
+Débrancher les USB avant de câbler. Repérer VCC et GND avec la
+documentation du module exact. Le dessin regroupe les broches par
+fonction. L'orientation physique peut varier. \textbf{Ne jamais
+alimenter le nRF24L01+ nu en 5 V.} Vérifier que les entrées de la
+variante utilisée tolèrent bien la logique de l'Uno. En cas de doute,
+arrêter avant mise sous tension et vérifier sa fiche.
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{STGS_UNO.png}
+\caption{Schéma des deux cartes}
+\end{figure}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Broche Uno & Périphérique & Rôle & Côté \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3V3 & Radio VCC & Alimentation 3,3 V & Les deux \\
+GND & Radio GND & Masse locale & Les deux \\
+D9 & CE & Activation & Les deux \\
+D10 & CSN & Sélection SPI & Les deux \\
+D11 & MOSI & Uno vers radio & Les deux \\
+D12 & MISO & Radio vers Uno & Les deux \\
+D13 & SCK & Horloge SPI & Les deux \\
+Libre & IRQ & Le firmware interroge la radio & Les deux \\
+5V & HC-SR04 VCC & Alimentation 5 V & TX \\
+GND & HC-SR04 GND & Masse locale & TX \\
+D6 & TRIG & Impulsion de 10 µs & TX \\
+D7 & ECHO & Durée de retour & TX \\
+\end{longtable}
+
+Brancher chaque condensateur en parallèle au plus près de sa radio, +
+sur VCC et − sur GND. Les deux modules côté satellite partagent le GND
+de leur Uno. Les deux montages restent indépendants, sans fil de masse
+entre les PC. Laisser D0/D1 libres. Ne pas enficher les deux rangées
+d'une radio dans des trous reliés entre eux sur une plaque d'essai.
+Dégager l'antenne des fils et du métal.
+
+\subsection{3. Compiler sur chaque PC}\label{compiler-sur-chaque-pc}
+
+Depuis la racine du dépôt, sur un Linux récent (exemple Debian ou Ubuntu
+avec GCC 12 ou ultérieur). Installer
+\href{https://arduino.github.io/arduino-cli/latest/installation/}{Arduino
+CLI} et mettre la commande dans le PATH. Internet sert à installer les
+dépendances.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sudo}\NormalTok{ apt update}
+\FunctionTok{sudo}\NormalTok{ apt install build{-}essential cmake python3}
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Release}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ build }\AttributeTok{{-}j2}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+
+\ExtensionTok{arduino{-}cli}\NormalTok{ version}
+\ExtensionTok{arduino{-}cli}\NormalTok{ core update{-}index}
+\ExtensionTok{arduino{-}cli}\NormalTok{ core install arduino:avr@1.8.8}
+\ExtensionTok{arduino{-}cli}\NormalTok{ lib update{-}index}
+\ExtensionTok{arduino{-}cli}\NormalTok{ lib install RF24@1.6.2}
+\end{Highlighting}
+\end{Shaded}
+
+Brancher une carte sur chaque PC. Comparer les résultats avant et après
+branchement pour identifier le port. Le nom peut différer sur les deux
+PC.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{arduino{-}cli}\NormalTok{ board list}
+\FunctionTok{ls} \AttributeTok{{-}l}\NormalTok{ /dev/serial/by{-}id/}
+\BuiltInTok{export} \VariableTok{PORT}\OperatorTok{=}\NormalTok{/dev/ttyACM0}
+\FunctionTok{ls} \AttributeTok{{-}l} \StringTok{"}\VariableTok{$PORT}\StringTok{"}
+\end{Highlighting}
+\end{Shaded}
+
+Adapter PORT, par exemple à /dev/ttyUSB0. Répéter l'export dans chaque
+nouveau terminal qui ouvre la carte. Si le groupe du périphérique est
+dialout et que l'accès est refusé, exécuter
+\texttt{sudo\ usermod\ -aG\ dialout\ "\$USER"} puis fermer et rouvrir la
+session. Fermer tout moniteur série avant téléversement. Le
+téléversement remplace le programme de la carte choisie.
+
+\subsection{4. Flasher et écouter}\label{flasher-et-uxe9couter}
+
+Sur \textbf{PC B • station sol} en premier.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{arduino{-}cli}\NormalTok{ compile }\AttributeTok{{-}b}\NormalTok{ arduino:avr:uno }\AttributeTok{{-}{-}libraries}\NormalTok{ hardware/libraries hardware/ground}
+\ExtensionTok{arduino{-}cli}\NormalTok{ upload }\AttributeTok{{-}p} \StringTok{"}\VariableTok{$PORT}\StringTok{"} \AttributeTok{{-}b}\NormalTok{ arduino:avr:uno hardware/ground}
+\end{Highlighting}
+\end{Shaded}
+
+Sur \textbf{PC A • satellite} ensuite.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{arduino{-}cli}\NormalTok{ compile }\AttributeTok{{-}b}\NormalTok{ arduino:avr:uno }\AttributeTok{{-}{-}libraries}\NormalTok{ hardware/libraries hardware/satellite}
+\ExtensionTok{arduino{-}cli}\NormalTok{ upload }\AttributeTok{{-}p} \StringTok{"}\VariableTok{$PORT}\StringTok{"} \AttributeTok{{-}b}\NormalTok{ arduino:avr:uno hardware/satellite}
+\end{Highlighting}
+\end{Shaded}
+
+Pour écouter les données brutes sur chaque PC, lancer la commande
+suivante. Quitter avec Ctrl+C avant de démarrer la passerelle. Une
+réouverture USB peut réinitialiser l'Uno et remettre sa séquence à zéro.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{arduino{-}cli}\NormalTok{ monitor }\AttributeTok{{-}p} \StringTok{"}\VariableTok{$PORT}\StringTok{"} \AttributeTok{{-}{-}config}\NormalTok{ baudrate=115200}
+\end{Highlighting}
+\end{Shaded}
+
+La station affiche \texttt{\#\ RX\ ready} puis attend le satellite. Une
+ligne d'exemple calculée pour une distance de 1 m est
+\texttt{R,1,200,5800,2,45443}. Le satellite affiche
+\texttt{\#\ TX\ ready} puis des lignes commençant par T même si le
+récepteur est éteint. Un seul lecteur par port.
+
+\subsection{5. Faire une acquisition}\label{faire-une-acquisition}
+
+Utiliser des noms de fichiers neufs à chaque essai. Les commandes
+écrasent les anciennes captures du même nom. Chaque PC écrit dans son
+propre répertoire de travail. Aucun routage IP entre les deux machines
+n'est requis.
+
+\textbf{PC B, terminal 1} • démarrer la station historique.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/stgs\_ground\_station} \AttributeTok{{-}{-}udp} \AttributeTok{{-}{-}bind}\NormalTok{ 127.0.0.1 }\AttributeTok{{-}{-}port}\NormalTok{ 9000 }\AttributeTok{{-}{-}output}\NormalTok{ station.csv}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{PC B, terminal 2} • ouvrir le port série du récepteur et
+attendre quelques secondes.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{PORT}\OperatorTok{=}\NormalTok{/dev/ttyACM0}
+\ExtensionTok{./build/stgs\_uno}\NormalTok{ rx }\StringTok{"}\VariableTok{$PORT}\StringTok{"} \AttributeTok{{-}{-}udp} \AttributeTok{{-}{-}record}\NormalTok{ sol.stgf }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ rx.csv}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{PC A} • démarrer le journal de référence. Pour bien délimiter le
+début de l'essai, mettre le satellite sous tension après le démarrage du
+récepteur ou presser RESET sur le satellite juste avant cette commande.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{export} \VariableTok{PORT}\OperatorTok{=}\NormalTok{/dev/ttyACM0}
+\ExtensionTok{./build/stgs\_uno}\NormalTok{ tx }\StringTok{"}\VariableTok{$PORT}\StringTok{"} \AttributeTok{{-}{-}record}\NormalTok{ satellite.stgf }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ tx.csv}
+\end{Highlighting}
+\end{Shaded}
+
+En déplaçant la cible de 30 à 60 cm, vérifier que les deux CSV suivent
+le mouvement. La station affiche un message par trame. L'option --udp
+transmet uniquement à 127.0.0.1:9000 sur le PC courant. Sans option,
+\texttt{./build/stgs\_uno\ rx\ "\$PORT"} suffit pour lire et convertir
+les mesures à l'écran.
+
+Arrêter avec Ctrl+C dans cet ordre pour couvrir la période d'émission
+enregistrée sur A.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Journal TX sur A.
+\item
+  Passerelle RX sur B.
+\item
+  Station UDP sur B.
+\end{enumerate}
+
+Sur B, rejouer la capture puis comparer les exports génériques. En cas
+de différence, vérifier les rejets de la station et la période d'écoute
+UDP.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/stgs\_ground\_station} \AttributeTok{{-}{-}replay}\NormalTok{ sol.stgf }\AttributeTok{{-}{-}output}\NormalTok{ rejeu.csv}
+\FunctionTok{cmp}\NormalTok{ station.csv rejeu.csv}
+\end{Highlighting}
+\end{Shaded}
+
+Copier tx.csv de A à côté de rx.csv sur B, par exemple sur clé USB.
+Utiliser une seule session sans redémarrage du satellite dans les deux
+fichiers. Si la station a déjà capté une émission avant le démarrage de
+A, relancer un essai propre avec B prêt et A débranché jusqu'au début du
+test. Sur Uno R3, pour éviter deux démarrages successifs, garder RESET
+appuyé sur TX pendant le branchement et l'ouverture de la passerelle TX,
+puis le relâcher.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ scripts/compare\_uno.py tx.csv rx.csv}
+\end{Highlighting}
+\end{Shaded}
+
+La comparaison associe séquence et temps embarqué. Une absence peut
+provenir de la radio, de l'USB ou d'une capture démarrée trop tard. Un
+ACK perdu peut coexister avec une réception réussie. Les deux horloges
+PC ne suffisent pas à mesurer la latence aller simple.
+
+\subsection{6. Comprendre les données}\label{comprendre-les-donnuxe9es}
+
+\begin{itemize}
+\tightlist
+\item
+  Le satellite interroge le HC-SR04 toutes les 200 ms environ. Il attend
+  au maximum 30 ms. La conversion approchée est distance en mm = durée
+  en µs × 10 / 58, arrondie à l'entier. La vitesse du son varie avec la
+  température.
+\item
+  Le paquet radio AVR fait 12 octets, en petit-boutiste. Il contient la
+  signature 0x5301 sur 2 octets, la séquence et les millisecondes depuis
+  démarrage sur 4 octets chacune, puis la durée d'écho sur 2 octets.
+  Adresse STG01, canal 76, 1 Mbit/s, puissance minimale, CRC radio 16
+  bits, ACK automatique et cinq nouvelles tentatives possibles.
+\item
+  Sur USB, 115200 bauds, 8N1. Les champs ASCII sont rôle, séquence,
+  temps embarqué, écho en µs, ACK et CRC décimal. Le CRC-16/CCITT-FALSE
+  couvre les cinq premiers champs séparés par des virgules, sans la
+  virgule finale ni CR/LF. Initialisation 0xFFFF, polynôme 0x1021. ACK
+  vaut 1 si confirmé, 0 sans confirmation, 2 côté RX où cette
+  information est inconnue.
+\item
+  La passerelle écarte les lignes invalides et les doublons consécutifs.
+  Dans tx.csv et rx.csv, pc\_ms est l'heure Unix de lecture locale,
+  uptime\_ms vient de la carte TX. Une distance vide indique timeout
+  (aucun écho) ou range (hors plage nominale 2--400 cm). missing compte
+  les trous de séquence depuis le dernier relevé accepté, toutes causes
+  confondues. Il reste vide au départ ou en cas de rupture détectée. Un
+  redémarrage et un débordement de compteur peuvent être ambigus.
+\item
+  Le PC construit les trames STGS v1 avec CRC32 et charge utile texte
+  STGA. La radio transporte le paquet compact. Les champs obligatoires
+  température et batterie valent zéro par convention, tous deux
+  indisponibles. L'état Warning signale un écho invalide ou un ACK
+  manquant côté TX. Utiliser rx.csv pour tracer la distance. station.csv
+  conserve le format historique avec la charge utile en hexadécimal. Les
+  fichiers STGF contiennent les trames validées et converties au PC, pas
+  les erreurs série rejetées.
+\end{itemize}
+
+\subsection{7. Essai de réception et
+dépannage}\label{essai-de-ruxe9ception-et-duxe9pannage}
+
+Commencer avec les radios à environ un mètre. Maintenir une cible large,
+plane et perpendiculaire au capteur pendant 20 secondes à chaque
+distance. Mesurer depuis la face des transducteurs. Conserver un relevé
+de référence pour une présentation.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1875}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cible
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Durée
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valeur médiane observée
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Échos invalides
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TX absents en RX
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+30 cm & 20 s & à relever & à relever & à relever \\
+60 cm & 20 s & à relever & à relever & à relever \\
+100 cm & 20 s & à relever & à relever & à relever \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symptôme
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vérification
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Port occupé & Fermer le moniteur série, l'IDE ou l'autre passerelle. \\
+\# ERROR radio.begin & Débrancher puis vérifier VCC, masse, orientation,
+CE, CSN et SPI. \\
+ACK toujours à 0 & Vérifier le firmware RX, les condensateurs et les
+paramètres communs. Éloigner les antennes de toute surface
+métallique. \\
+timeout systématique & Vérifier 5 V, D6, D7, GND et l'orientation de la
+cible. \\
+Rejet de ligne & Vérifier le rôle tx/rx et les 115200 bauds. Une
+première ligne partielle peut être rejetée à la connexion. \\
+RX correct mais station vide & Vérifier --udp, l'adresse locale et le
+port 9000. \\
+USB débranché & La passerelle quitte en erreur. Rechercher le port et
+relancer avec de nouveaux fichiers. \\
+\end{longtable}
+
+\subsection{Références techniques}\label{ruxe9fuxe9rences-techniques}
+
+\href{https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf}{Brochage
+Uno R3} -
+\href{https://docs-be.nordicsemi.com/bundle/nRF24L01P_PS_v1.0/raw/resource/enus/nRF24L01P_PS_v1.0.pdf}{Spécification
+nRF24L01+} -
+\href{https://rf24.readthedocs.io/en/stable/md_COMMON__ISSUES.html}{Dépannage
+RF24} -
+\href{https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf}{Fiche
+HC-SR04} -
+\href{https://arduino.github.io/arduino-cli/latest/commands/arduino-cli_upload/}{Arduino
+CLI}
+
+\section{STGS • Incidents possibles et essais sur
+table}\label{stgs-incidents-possibles-et-essais-sur-table}
+
+Ces scénarios donnent des hypothèses à vérifier sur le banc. Les
+comportements radio dépendent de la distance, de l'environnement et de
+la position des antennes. Aucun taux de perte n'est garanti.
+
+\subsection{Que se passe-t-il si je mets ma main entre les deux cartes
+?}\label{que-se-passe-t-il-si-je-mets-ma-main-entre-les-deux-cartes}
+
+\textbf{Entre les deux antennes}, la main peut atténuer la liaison à 2,4
+GHz. Les réflexions dans une pièce et les retransmissions automatiques
+peuvent suffire à maintenir la réception. À courte distance, ne voir
+aucun changement est donc plausible. Approcher la main de l'antenne sans
+la toucher peut produire un effet différent d'un passage à mi-chemin.
+Une main ne constitue pas un écran radio fiable.
+
+\textbf{Devant les deux transducteurs du HC-SR04}, la main peut
+remplacer le carton comme première cible détectée. La valeur de distance
+baisse si l'écho revient. Une paume inclinée peut renvoyer le son
+ailleurs et provoquer des mesures instables ou un délai dépassé. La
+radio peut continuer à fonctionner parfaitement pendant ce temps.
+
+\textbf{Pour séparer les deux effets}, orienter le capteur vers une
+cible fixe, à angle droit de l'axe reliant les antennes. Ne pas déplacer
+les cartes. Laisser les doigts loin des pistes et des broches.
+
+\subsection{Localiser le problème en trois
+étapes}\label{localiser-le-probluxe8me-en-trois-uxe9tapes}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Sur le PC A, vérifier si les lignes de tx.csv continuent et si seq
+  progresse. Observer quality et echo\_us pour juger la mesure.
+\item
+  Sur le PC B, comparer seq et uptime\_ms à ceux du PC A. Une ligne
+  reçue avec quality=timeout signifie que le message est arrivé et que
+  l'écho a manqué.
+\item
+  Si rx.csv progresse mais que la station n'affiche rien, vérifier la
+  passerelle UDP et la station locale. La liaison entre les cartes a
+  déjà acheminé ces mesures.
+\end{enumerate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ce que tu observes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cause possible
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Test ou correction
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Aucune différence avec la main entre les antennes & Marge radio
+suffisante ou nouvelles tentatives réussies & Comparer des essais de
+même durée à plusieurs distances, en ne changeant qu'un paramètre à la
+fois. \\
+ack=0 dans tx.csv et séquence présente dans rx.csv & Le récepteur a reçu
+le paquet, mais le retour de confirmation a échoué & Rechercher la même
+paire seq et uptime\_ms des deux côtés. Compter séparément ces cas. \\
+ack=0 et aucune ligne correspondante côté RX & Récepteur éteint,
+obstacle, interférences, perte radio ou enregistrement incomplet &
+Revenir à un mètre en vue dégagée, vérifier que RX est prêt et refaire
+une référence. \\
+ack=1 et ligne absente de rx.csv & Confirmation par la puce radio, puis
+perte ou rejet après réception & Vérifier les dates de début et de fin
+de capture, les rejets série, le redémarrage de l'Uno RX et le câble
+USB. \\
+Les lignes RX s'arrêtent complètement & Liaison coupée, récepteur hors
+tension, application fermée & Vérifier l'activité TX et le port RX.
+Pendant le silence, aucune nouvelle ligne ne peut indiquer missing.
+Vérifier la première séquence après reprise. \\
+missing devient positif & Des numéros intermédiaires manquent dans ce
+journal & Comparer les journaux. Une perte série ou une réinitialisation
+peut aussi expliquer l'écart. \\
+quality=timeout, echo\_us=0 & Aucun écho complet avant la fin de
+l'attente de 30 ms & Viser un carton plat à 50 cm, vérifier TRIG D6 et
+ECHO D7, puis l'alimentation 5 V du capteur. \\
+quality=range, distance vide & Écho hors de la plage de conversion
+retenue, de 116 à 23 200 µs & Éloigner une cible trop proche, rapprocher
+une cible trop lointaine ou éliminer un reflet parasite. \\
+Distance erratique mais séquences continues & Cible inclinée, tissu
+absorbant, bords de table ou échos multiples & Refaire le test avec une
+cible rigide perpendiculaire et un espace dégagé. \\
+\# ERROR radio.begin & Le microcontrôleur ne communique pas avec sa
+radio & Couper l'alimentation avant de vérifier GND, 3,3 V, CE D9, CSN
+D10 et SPI D11 à D13. \\
+Pertes par rafales ou redémarrages & Alimentation instable, contacts ou
+fils trop longs, perturbations radio & Hors tension, vérifier le
+condensateur 10 µF près de chaque module et sa polarité. Réduire les
+longueurs des fils. Garder la radio nue en 3,3 V. \\
+Les deux cartes démarrent mais aucun ACK & Rôles inversés, canal ou
+adresse incompatibles & Vérifier les bannières TX et RX, puis recompiler
+les deux firmwares avec le même StgsLink.h. Adresse STG01, canal 76, 1
+Mbit/s. \\
+Permission denied, Device busy ou port absent & Droits Linux, autre
+lecteur ou câble de charge seul & Fermer le moniteur série, lancer
+arduino-cli board list, vérifier le groupe du périphérique et essayer un
+câble de données. \\
+Rejets série répétés & Rôle incorrect, débit différent ou ancienne
+version & Vérifier tx sur A et rx sur B, 115200 bauds, 8N1. Une ligne
+incomplète à l'ouverture est possible. \\
+seq repart à zéro avec un petit uptime\_ms & Ouverture du port série ou
+redémarrage de TX & Redémarrer une capture propre. Le script de
+comparaison exige une session sans remise à zéro. \\
+rx.csv est correct mais station.csv reste vide après arrêt & --udp
+absent, port occupé, station lancée trop tard & Démarrer la station sur
+127.0.0.1:9000 avant la passerelle RX avec --udp. Vérifier le rejeu de
+sol.stgf. \\
+\end{longtable}
+
+\subsection{Expérience reproductible}\label{expuxe9rience-reproductible}
+
+Suivre \href{ARDUINO.md}{la mise en route} et enregistrer les deux PC.
+Démarrer RX avant TX et arrêter TX avant RX. Utiliser des noms distincts
+pour chaque essai. Garder la cible fixe à 50 cm sauf pour le dernier
+essai. Viser 60 secondes par essai, soit environ 300 émissions à 5 Hz.
+Utiliser le nombre effectivement enregistré pour les calculs.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Essai
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Changement unique
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+TX consignés
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Absents RX
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sans ACK
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Échos invalides TX
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & Vue dégagée & & & & \\
+B & Main à mi-distance entre les antennes & & & & \\
+C & Main proche de l'antenne TX sans contact & & & & \\
+D & Retour à la position de référence & & & & \\
+E & Main à 20 cm devant le HC-SR04 & & & & \\
+\end{longtable}
+
+Pour chaque essai, copier les deux journaux sur le même PC. Depuis la
+racine du dépôt, adapter les noms des fichiers.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ scripts/compare\_uno.py tx\_B.csv rx\_B.csv}
+\FunctionTok{awk} \AttributeTok{{-}F,} \StringTok{\textquotesingle{}NR\textgreater{}1 \&\& $7!="ok" \{n++\} END \{print n+0\}\textquotesingle{}}\NormalTok{ tx\_B.csv}
+\end{Highlighting}
+\end{Shaded}
+
+Le script compare les paires séquence et temps embarqué. La colonne «
+Absents RX » se lit dans « absent at RX ». Le compteur « Received
+despite missing ACK » désigne les mesures arrivées malgré l'absence de
+confirmation. Le script ne calcule pas la puissance reçue. Le firmware
+ne journalise ni RSSI en dBm ni nombre de retransmissions. Zéro perte
+constatée ne permet donc pas de déduire une absence d'atténuation.
+
+\subsubsection{Exemple fictif}\label{exemple-fictif}
+
+Le PC A enregistre les séquences 40, 41, 42 et 43. Le PC B reçoit 40, 42
+et 43. Sur la ligne 42, missing vaut 1. Si la ligne 43 porte
+quality=timeout, elle reste un paquet reçu. Le bilan est une mesure
+absente sur quatre et un message reçu avec absence d'écho. Il faut
+examiner les deux journaux avant d'attribuer la perte à la radio.
+
+\subsubsection{Repères}\label{repuxe8res}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6211019/}{Effet du
+  corps humain sur les liaisons à 2,4 GHz} • Étude de propagation, sans
+  prédiction chiffrée pour une main sur ce banc.
+\item
+  \href{https://rf24.readthedocs.io/en/stable/md_COMMON__ISSUES.html}{RF24
+  • Common issues} • Accusés de réception et alimentation.
+\item
+  \href{https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf}{Fiche
+  du HC-SR04} • Impulsions et mesure de distance.
+\end{itemize}
+
+\end{document}

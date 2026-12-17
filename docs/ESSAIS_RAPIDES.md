@@ -13,7 +13,7 @@ ctest --test-dir build --output-on-failure
 ./build/stgs_tests
 ```
 
-Il y a 20 cas de test dans `stgs_tests`, mais un seul test enregistré auprès de CTest. C'est la sortie de l'exécutable qui indique le détail des 20 cas.
+Il y a 20 cas de test dans `stgs_tests`, et un test série supplémentaire enregistré dans CTest si Python 3 est disponible. C'est la sortie de l'exécutable qui indique le détail des 20 cas.
 
 ## 2. Vérifier l'ordre de sortie avec plusieurs threads
 

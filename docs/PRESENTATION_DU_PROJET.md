@@ -1,8 +1,14 @@
 # Pourquoi j'ai fait STGS
 
-STGS signifie *Space Telemetry Ground Station*. C'est un projet personnel C++20, développé pour Linux, qui simule la réception et l'exploitation de données envoyées par un satellite.
+STGS signifie *Space Telemetry Ground Station*. C'est un projet personnel C++20, développé pour Linux, qui traite des données issues d'un simulateur ou d'un banc radio à deux Arduino Uno.
 
 Le thème spatial me plaît, mais l'intérêt du projet est surtout dans le fonctionnement interne. Je voulais quelque chose de plus concret qu'un simple exemple de socket : recevoir des octets, retrouver les trames, vérifier leur intégrité, les faire passer dans plusieurs threads et pouvoir rejouer exactement une série de mesures pour vérifier le comportement du programme.
+
+## Le banc matériel
+
+![Montage Cirkit Designer — satellite TX et station RX](STGS_Cirkit.png)
+
+Le satellite mesure une distance, transmet le paquet par radio et journalise ses émissions sur un PC. Le récepteur transmet les mesures à un second PC, qui les injecte dans le moteur STGS. Le mode simulation reste disponible indépendamment. [Correspondance entre montage et code](INTEGRATION_MATERIELLE.md).
 
 ## Le scénario
 
@@ -28,7 +34,7 @@ Les captures STGF gardent les trames binaires complètes, CRC compris. La statio
 
 On y trouve du C++ moderne, des sockets POSIX, des files synchronisées, un petit protocole binaire, des tests réseau en loopback et du traitement numérique. Les choix sont visibles dans le code, et il y a des commandes pour les reproduire.
 
-En revanche, **ce n'est pas un logiciel spatial opérationnel**. Le protocole STGS n'est pas CCSDS, il n'y a ni acquisition RF, ni chaîne de démodulation, ni mécanisme d'authentification, ni garantie de temps réel. Je préfère préciser ce périmètre plutôt que de présenter le simulateur comme un matériel qui n'existe pas.
+Le [banc Arduino](ARDUINO.md) ajoute une liaison radio terrestre. Les modules nRF24L01+ assurent la modulation et la démodulation. Le logiciel exploite les paquets reçus sans accéder au signal RF brut. STGS reste un démonstrateur, sans CCSDS, authentification ni garantie temps réel.
 
 ## Pour voir le projet fonctionner
 

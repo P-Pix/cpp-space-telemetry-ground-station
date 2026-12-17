@@ -2,9 +2,26 @@
 
 Une petite station sol de télémétrie écrite en **C++20 sous Linux**.
 
-L'idée de ce projet est de reproduire une chaîne de réception assez complète pour travailler sur des sujets que j'aime bien en C++ : les protocoles binaires, les sockets, le multithreading et la gestion des erreurs. Le satellite est simulé, mais les échanges passent par de vrais sockets TCP/UDP et le traitement est réalisé par le code C++ du dépôt.
+L'idée de ce projet est de reproduire une chaîne de réception assez complète pour travailler sur des sujets que j'aime bien en C++ : les protocoles binaires, les sockets, le multithreading et la gestion des erreurs. Le même décodeur traite les trames du simulateur et les mesures remontées par deux Arduino Uno.
 
 Je me suis surtout intéressé à une question : **comment recevoir, décoder et enregistrer des trames sans perdre la maîtrise des données quand le réseau ou l'ordre d'exécution des threads se complique ?**
+
+## Choisir une source
+
+| Mode | Trajet des données | Démarrage |
+| --- | --- | --- |
+| Simulation complète | Simulateur C++ -> TCP, UDP ou fichier STGF -> station sol | [Démo sans matériel](#essayer-le-projet) |
+| Banc Arduino | HC-SR04 -> Uno TX -> radio nRF24L01+ -> Uno RX -> USB -> passerelle C++ -> station sol | [Montage et commandes des deux PC](docs/ARDUINO.md) |
+
+Le PC satellite journalise aussi les émissions par USB. Les deux PC peuvent rester déconnectés du réseau pendant la démo. Le montage est prévu pour un essai sur table. Les firmwares ont été compilés et le logiciel testé sur ports virtuels. Les mesures physiques restent à valider.
+
+[Montage modifiable Cirkit Designer](hardware/cirkit/STGS_Uno_Cirkit.ckt) - [Instructions d’import](docs/ARDUINO.md)
+
+[Dépannage et essais des obstacles](docs/INCIDENTS_ARDUINO.md) - [Schéma par broche](docs/STGS_UNO.svg)
+
+![Montage TX et RX dans Cirkit](docs/STGS_Cirkit.png)
+
+[Du câblage au code C++](docs/INTEGRATION_MATERIELLE.md) - [Présentation technique PDF](docs/STGS_Presentation_technique.pdf)
 
 ## Ce que fait le programme
 

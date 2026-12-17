@@ -109,3 +109,11 @@ une garantie contractuelle de performance.
   service distant ;
 - le traitement de signal illustre génération, bruit et filtrage numérique, pas une chaîne RF ;
 - les seuils de santé sont des valeurs de démonstration configurables, pas des seuils mission.
+
+## Extension Uno R3
+
+- GCC 14.2, CMake Release. Les 20 tests C++ passent.
+- tests/uno.py vérifie les deux rôles sur pseudo-terminaux Linux, la fragmentation, le rejet des lignes corrompues, le saut de séquence, le débordement, les mesures invalides et le rejeu STGF.
+- Essai local sur série virtuelle avec R,1,200,5800,2,45443. Le message reçu indique 1000 mm. L’export UDP et l’export du rejeu sont identiques pour cette mesure.
+- Compilation Uno avec Arduino CLI 1.6.0, arduino:avr 1.8.8 et RF24 1.6.2. TX occupe 5796 octets de programme et 254 octets de variables globales. RX occupe 5198 et 250 octets respectivement.
+- Téléversement, acquisition acoustique et liaison radio à valider sur matériel. Voir [le protocole de mesure](ARDUINO.md).

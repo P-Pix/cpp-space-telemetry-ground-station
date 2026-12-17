@@ -39,7 +39,7 @@
 \end{center}
 \clearpage
 \section*{Organisation du manuel}
-Ce document regroupe cinq volumes complementaires. Chaque volume reste egalement disponible sous forme de source \LaTeX{} et de PDF autonome.
+Ce document regroupe six volumes complementaires. Chaque volume reste egalement disponible sous forme de source \LaTeX{} et de PDF autonome.
 
 \begin{enumerate}[leftmargin=*,itemsep=0.8em]
   \item \textbf{Architecture et execution} -- architecture generale, format STGS/STGA, pipeline, threads, reseau, CRC et chemin d'une trame.
@@ -47,7 +47,7 @@ Ce document regroupe cinq volumes complementaires. Chaque volume reste egalement
   \item \textbf{Commandes du simulateur} -- generation de telemetrie, messages, signaux, bruit, corruption, decouverte de ports et capture STGF.
   \item \textbf{Diagnostics, build, tests et benchmark} -- CMake, Makefile, tests, sanitizers, diagnostic de ports et benchmark de decodage.
   \item \textbf{Limites, invariants et entretien} -- bornes exactes, garanties, non-garanties, choix de conception et questions de revue technique.
-\end{enumerate}
+  \item \textbf{Integration materielle} -- montage Cirkit, firmware, passerelle serie et essais.\end{enumerate}
 
 \vfill
 \textbf{Convention de lecture.} Les arbres d'appels indiquent le chemin fonctionnel principal. Les noms de fonctions et de fichiers correspondent au code source du projet. Les limites chiffrees sont celles imposees par l'implementation documentee, et non des exigences normatives aerospatiales sauf mention explicite.
@@ -59,4 +59,5 @@ Ce document regroupe cinq volumes complementaires. Chaque volume reste egalement
 \includepdf[pages=-,pagecommand={}]{STGS_03_Commandes_simulateur.pdf}
 \includepdf[pages=-,pagecommand={}]{STGS_04_Diagnostics_build_tests_benchmark.pdf}
 \includepdf[pages=-,pagecommand={}]{STGS_05_Limites_invariants_entretien.pdf}
+\includepdf[pages=-,pagecommand={}]{STGS_06_Integration_materielle.pdf}
 \end{document}

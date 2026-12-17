@@ -128,3 +128,16 @@ if(STGS_BUILD_BENCHMARKS)
     target_link_libraries(stgs_benchmark_decode PRIVATE stgs_core Threads::Threads)
     target_compile_options(stgs_benchmark_decode PRIVATE ${STGS_WARNINGS})
 endif()
+
+add_executable(stgs_uno apps/uno.cpp)
+target_link_libraries(stgs_uno PRIVATE stgs_core Threads::Threads)
+target_compile_options(stgs_uno PRIVATE ${STGS_WARNINGS})
+if(STGS_BUILD_TESTS)
+    find_package(Python3 QUIET COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME uno_serial_replay COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/uno.py
+            $<TARGET_FILE:stgs_uno> $<TARGET_FILE:stgs_ground_station>)
+        set_tests_properties(uno_serial_replay PROPERTIES TIMEOUT 25)
+    endif()
+endif()
